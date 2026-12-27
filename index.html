@@ -53,32 +53,46 @@ b{font-weight:700;font-size:20px;display:block;line-height:1.35}
 section.b{padding-top:34px}
 .pager{display:flex;justify-content:space-between;gap:16px;padding-top:36px}.pager a{padding:10px 18px;background:var(--f);border-radius:22px;font-weight:700;text-decoration:none}
 footer{height:56px}
+.barre{grid-column:1/-1;display:flex;justify-content:flex-end}
+.plus{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:6px 20px 6px 14px;border-radius:26px;background:var(--ink);color:var(--bg);font-weight:700;font-size:16px;text-decoration:none;cursor:pointer}
+.plus::before{content:"+";font:800 32px/32px "Baloo Bhaijaan 2",Cairo,sans-serif}
+button,select{font:700 16px Cairo,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:14px;min-height:46px;padding:6px 14px;max-width:100%}
+button:focus-visible,select:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.statut{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;background:var(--c);border:2px solid var(--line);border-radius:14px;padding:12px 16px;margin-top:18px;font-weight:600}
+.statut span{flex:1 1 220px}
+.gerer{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:22px;background:var(--c);border-radius:14px;padding:14px 16px}.gerer p{margin:0;flex:1 1 100%;font-weight:600}
 @media(max-width:620px){body{font-size:16px}.top .in{grid-template-columns:minmax(0,1fr);padding-block:18px}h1{display:flex;justify-content:space-between;gap:14px;font-size:30px}h1 [lang=ar]{margin:0;line-height:1.25}
 .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card svg{padding:6px}.card div{display:block;padding:8px 12px 12px;font-size:16px}.card [lang=ar]{display:block;margin-top:2px}
 .ing li{grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr);gap:10px}.ing svg{height:58px}b{font-size:17px}.st li{gap:10px}}
 </style></head><body>
-<main id="accueil"><header class="top"><div class="in"><h1><span>Carnet de recettes</span><span lang="ar" dir="rtl">دفتر الوصفات</span></h1><svg id="hero" viewBox="0 0 700 380" aria-hidden="true"></svg></div></header>
-<div class="in"><div class="tools"><input id="q" type="search" aria-label="Chercher une recette ou un ingrédient" placeholder="Recette ou ingrédient · بحث"><nav id="nav" aria-label="Catégories"></nav></div><div id="list"></div><p id="none" hidden>Aucune recette trouvée. <span lang="ar" dir="rtl">لا توجد وصفة بهذا الاسم.</span></p></div></main>
+<main id="accueil"><header class="top"><div class="in"><div class="barre"><a class="plus" id="plus" href="https://claude.ai/artifact/JmJxgnrfagZDqys2ModTPH">Ajouter une recette</a></div><h1><span>Carnet de recettes</span><span lang="ar" dir="rtl">دفتر الوصفات</span></h1><svg id="hero" viewBox="0 0 700 380" aria-hidden="true"></svg></div></header>
+<div class="in"><input id="photo" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden><div class="statut" id="statut" role="status" hidden><span></span><button id="stop" type="button">Annuler</button></div><div class="tools"><input id="q" type="search" aria-label="Chercher une recette ou un ingrédient" placeholder="Recette ou ingrédient · بحث"><nav id="nav" aria-label="Catégories"></nav></div><div id="list"></div><p id="none" hidden>Aucune recette trouvée. <span lang="ar" dir="rtl">لا توجد وصفة بهذا الاسم.</span></p></div></main>
 <main id="fiche" hidden></main><footer></footer>
-<script src="recettes.js"></script><script src="dessins.js"></script>
+<script src="recettes.js"></script><script src="dessins.js"></script><script src="ajout.js"></script>
 <script>{
 const $=i=>document.getElementById(i),duo=(t,f,a,c='')=>`<${t} class="${c}"><span>${f}</span><span lang="ar" dir="rtl">${a}</span></${t}>`;
-const art=r=>`<svg viewBox="0 0 520 340" aria-hidden="true">${plat(r.id)}</svg>`;
+const art=r=>`<svg viewBox="0 0 520 340" aria-hidden="true">${plat(r.dessin||r.id)}</svg>`;
+let toutes=RECETTES;
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u064b-\u0652]/g,'').replace(/œ/g,'oe').replace(/[أإآ]/g,'ا');
 const nest=(id,x,y,w)=>`<svg x="${x}" y="${y}" width="${w}" height="${w*.654}" viewBox="0 0 520 340">${plat(id)}</svg>`;
 $('hero').innerHTML=nest('chouquettes',10,0,330)+nest('fekkas',360,0,330)+nest('baghrir',150,120,400);
-$('nav').innerHTML=CATS.map(([k,f])=>`<a class="${k}" href="#${k}">${f} (${RECETTES.filter(r=>r.cat==k).length})</a>`).join('');
-$('list').innerHTML=CATS.map(([k,f,a])=>`<section class="cat ${k}" id="${k}">${duo('h2',f,a,'head')}<div class="cards">${RECETTES.filter(r=>r.cat==k).map(r=>`<a class="card" href="#${r.id}" data-s="${norm(r.fr+' '+r.ar+' '+r.ing.replace(/^[^|\n]*\|/gm,'')).replace(/"/g,'')}">${art(r)}${duo('div',r.fr,r.ar)}</a>`).join('')}</div></section>`).join('');
-$('q').addEventListener('input',()=>{const w=norm($('q').value).split(/\s+/).filter(Boolean);let n=0;document.querySelectorAll('.cat').forEach(s=>{let m=0;s.querySelectorAll('.card').forEach(c=>{c.hidden=!w.every(x=>c.dataset.s.includes(x));m+=!c.hidden});s.hidden=!m;n+=m});$('none').hidden=n>0});
+const lister=()=>{$('nav').innerHTML=CATS.map(([k,f])=>`<a class="${k}" href="#${k}">${f} (${toutes.filter(r=>r.cat==k).length})</a>`).join('');
+$('list').innerHTML=CATS.map(([k,f,a])=>`<section class="cat ${k}" id="${k}">${duo('h2',f,a,'head')}<div class="cards">${toutes.filter(r=>r.cat==k).map(r=>`<a class="card" href="#${r.id}" data-s="${norm(r.fr+' '+r.ar+' '+r.ing.replace(/^[^|\n]*\|/gm,'')).replace(/"/g,'')}">${art(r)}${duo('div',r.fr,r.ar)}</a>`).join('')}</div></section>`).join('');filtrer()};
+const filtrer=()=>{const w=norm($('q').value).split(/\s+/).filter(Boolean);let n=0;document.querySelectorAll('.cat').forEach(s=>{let m=0;s.querySelectorAll('.card').forEach(c=>{c.hidden=!w.every(x=>c.dataset.s.includes(x));m+=!c.hidden});s.hidden=!m;n+=m});$('none').hidden=n>0};
+$('q').addEventListener('input',filtrer);
 const steps=a=>`<ol class="st">${a.map(([f,x],i)=>`<li><div>${f}</div><i style="font-style:normal">${i+1}</i><div lang="ar" dir="rtl">${x}</div></li>`).join('')}</ol>`;
 const row=l=>{if(l.startsWith('##')){const[f,a]=l.slice(2).split('|');return duo('li',f,a,'sub')}const[d,q,n,x,y]=l.split('|');return`<li><div><b>${q}</b>${n}</div>${ingredient(d)}<div lang="ar" dir="rtl"><b>${x}</b>${y}</div></li>`};
-const show=r=>{const cat=CATS.find(c=>c[0]==r.cat),same=RECETTES.filter(x=>x.cat==r.cat),i=same.indexOf(r),p=same[i-1],n=same[i+1];
-$('fiche').className=r.cat;$('fiche').innerHTML=`<header class="top"><div class="in"><div><a class="back" href="#${r.cat}">← ${cat[1]}</a><h1><span>${r.fr}</span><span lang="ar" dir="rtl">${r.ar}</span></h1>${r.pour?`<p class="pour">${r.pour[0]} · <span lang="ar" dir="rtl">${r.pour[1]}</span></p>`:''}</div>${art(r)}</div></header><div class="in">
+const gerer=r=>`<div class="gerer" data-id="${r.id}"><p>Ajoutée depuis une photo. Compare les quantités avec ta page.</p><select id="cat" aria-label="Catégorie">${CATS.map(c=>`<option value="${c[0]}"${c[0]==r.cat?' selected':''}>${c[1]}</option>`).join('')}</select><button id="suppr" type="button">Supprimer</button></div>`;
+const show=r=>{const cat=CATS.find(c=>c[0]==r.cat),same=toutes.filter(x=>x.cat==r.cat),i=same.indexOf(r),p=same[i-1],n=same[i+1];
+$('fiche').className=r.cat;$('fiche').innerHTML=`<header class="top"><div class="in"><div><a class="back" href="#${r.cat}">← ${cat[1]}</a><h1><span>${r.fr}</span><span lang="ar" dir="rtl">${r.ar}</span></h1>${r.pour?`<p class="pour">${r.pour[0]} · <span lang="ar" dir="rtl">${r.pour[1]}</span></p>`:''}</div>${art(r)}</div></header><div class="in">${r.ajout?gerer(r):''}
 ${r.voir?`<section class="b">${duo('h2','À compléter','للإتمام','head')}${duo('p',...r.voir,'note q')}</section>`:''}
 <section class="b">${duo('h2','Ingrédients','المقادير','head')}<ul class="ing">${r.ing.split('\n').map(row).join('')}</ul></section>
 ${r.lu?`<section class="b">${duo('h2','Indications de la page','كما في الورقة','head')}${steps(r.lu)}</section>`:''}
 ${r.etapes?`<section class="b">${duo('h2','Préparation suggérée','طريقة تحضير مقترحة','head')}${duo('p','Ces étapes ne sont pas sur la page manuscrite.','هذه الخطوات غير موجودة في الورقة المكتوبة باليد.','note')}${steps(r.etapes)}</section>`:''}
 <div class="pager">${p?`<a href="#${p.id}">← ${p.fr}</a>`:'<span></span>'}${n?`<a href="#${n.id}">${n.fr} →</a>`:''}</div></div>`};
-const route=()=>{const h=location.hash.slice(1),r=RECETTES.find(x=>x.id==h);$('accueil').hidden=!!r;$('fiche').hidden=!r;if(r){show(r);scrollTo(0,0)}else if(CATS.some(c=>c[0]==h))$(h).scrollIntoView();else scrollTo(0,0)};
-addEventListener('hashchange',route);route();
+let vue='';
+const route=()=>{const h=location.hash.slice(1),r=toutes.find(x=>x.id==h),neuf=h!==vue;vue=h;$('accueil').hidden=!!r;$('fiche').hidden=!r;if(r)show(r);if(!neuf)return;if(!r&&CATS.some(c=>c[0]==h))$(h).scrollIntoView();else scrollTo(0,0)};
+addEventListener('hashchange',()=>{vue=null;route()});lister();vue=null;route();
+// Recettes ajoutées par photo (ajout.js) : elles s'ajoutent à celles du fichier.
+brancherAjout(l=>{toutes=RECETTES.concat(l.filter(x=>!RECETTES.some(r=>r.id==x.id)));lister();route()});
 }</script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script></body></html>
