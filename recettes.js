@@ -361,7 +361,7 @@ bag:van|2 sachets|sucre vanillé|2|سكر فانيلا
 boudoir|Biscuits boudoirs||بيسكويت بودواغ|`,
 etapes:[["Fouetter la crème bien froide avec le sucre et le sucre vanillé, jusqu’à ce qu’elle soit ferme.", "اخفق الكريمة الباردة جدا مع السكر وسكر الفانيلا حتى تصبح متماسكة."], ["Détendre le mascarpone à la cuillère, puis l’incorporer doucement à la crème.", "ليّن المسكاربون بالملعقة، ثم أضفه برفق إلى الكريمة."], ["Tremper rapidement les boudoirs dans du café froid (non noté sur la page) et en couvrir le fond du plat.", "اغمس البسكويت بسرعة في قهوة باردة (غير مذكورة في الورقة) وغطِّ به قاع الطبق."], ["Étaler la moitié de la crème, puis refaire une couche de biscuits et une de crème.", "ابسط نصف الكريمة، ثم ضع طبقة أخرى من البسكويت وطبقة من الكريمة."], ["Laisser au moins 4 heures au réfrigérateur et saupoudrer de cacao avant de servir.", "اتركه 4 ساعات على الأقل في الثلاجة ورشّه بالكاكاو قبل التقديم."]]},
 {id:"tiramisu-speculoos",cat:"cremes",fr:"Tiramisu spéculoos sans œufs",ar:"تيراميسو سبيكولوس بدون بيض",pour:["Pour 2 personnes","لشخصين"],
-video:"https://www.tiktok.com/@ikrcook/video/7359611225967168800",auteur:"@ikrcook",ing:`glass:cream|200 ml|crème liquide|200 ملل|كريمة سائلة
+video:"https://www.tiktok.com/@ikrcook/video/7359611225967168800",auteur:"@ikrcook",captures:8,ing:`glass:cream|200 ml|crème liquide|200 ملل|كريمة سائلة
 yog:cream|250 g|mascarpone|250 غ|جبنة المسكاربون
 spoon:sugar|1 c. à soupe|sucre en poudre|ملعقة كبيرة|سكر
 jar:speculoos|2 grosses cuillères + un peu pour les couches|pâte à tartiner spéculoos|ملعقتان كبيرتان + القليل للطبقات|كريمة سبيكولوس للدهن
