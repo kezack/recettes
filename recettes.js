@@ -1,5 +1,6 @@
 // Données du carnet. Ingrédient : "dessin|quantité|nom|quantité en arabe|nom en arabe". "##fr|ar" ouvre un sous-titre.
 // lu : ce que la page manuscrite dit de la cuisson ou du montage. voir : ce qui manque ou reste à confirmer. etapes : suggestions ajoutées.
+// Recette tirée d'une vidéo : video (lien), auteur, captures (nombre d'images dans images/<id>/, une par étape de lu), conseils (ajouts qui ne sont pas dans la vidéo).
 const CATS = [
 ["gateaux","Gâteaux et cakes","الكيك"],
 ["biscuits","Biscuits et gâteaux secs","الحلويات والبسكويت"],
@@ -359,6 +360,15 @@ heap:sugar|70 g|sucre fin|70 غ|سكر ناعم
 bag:van|2 sachets|sucre vanillé|2|سكر فانيلا
 boudoir|Biscuits boudoirs||بيسكويت بودواغ|`,
 etapes:[["Fouetter la crème bien froide avec le sucre et le sucre vanillé, jusqu’à ce qu’elle soit ferme.", "اخفق الكريمة الباردة جدا مع السكر وسكر الفانيلا حتى تصبح متماسكة."], ["Détendre le mascarpone à la cuillère, puis l’incorporer doucement à la crème.", "ليّن المسكاربون بالملعقة، ثم أضفه برفق إلى الكريمة."], ["Tremper rapidement les boudoirs dans du café froid (non noté sur la page) et en couvrir le fond du plat.", "اغمس البسكويت بسرعة في قهوة باردة (غير مذكورة في الورقة) وغطِّ به قاع الطبق."], ["Étaler la moitié de la crème, puis refaire une couche de biscuits et une de crème.", "ابسط نصف الكريمة، ثم ضع طبقة أخرى من البسكويت وطبقة من الكريمة."], ["Laisser au moins 4 heures au réfrigérateur et saupoudrer de cacao avant de servir.", "اتركه 4 ساعات على الأقل في الثلاجة ورشّه بالكاكاو قبل التقديم."]]},
+{id:"tiramisu-speculoos",cat:"cremes",fr:"Tiramisu spéculoos sans œufs",ar:"تيراميسو سبيكولوس بدون بيض",pour:["Pour 2 personnes","لشخصين"],
+video:"https://www.tiktok.com/@ikrcook/video/7359611225967168800",auteur:"@ikrcook",ing:`glass:cream|200 ml|crème liquide|200 ملل|كريمة سائلة
+yog:cream|250 g|mascarpone|250 غ|جبنة المسكاربون
+spoon:sugar|1 c. à soupe|sucre en poudre|ملعقة كبيرة|سكر
+jar:speculoos|2 grosses cuillères + un peu pour les couches|pâte à tartiner spéculoos|ملعقتان كبيرتان + القليل للطبقات|كريمة سبيكولوس للدهن
+speculoos|Biscuits spéculoos||بسكويت سبيكولوس|`,
+voir:["La vidéo ne donne pas le nombre de biscuits.","الفيديو لا يذكر عدد البسكويت."],
+lu:[["Verser la crème dans un saladier et la mettre 15 minutes au congélateur, avec les fouets.","ضع الكريمة السائلة في وعاء وأدخلها المجمد 15 دقيقة مع مضارب الخلاط."],["Pendant ce temps, écraser les spéculoos au rouleau dans un sac de congélation.","في هذه الأثناء، ضع البسكويت في كيس تجميد واسحقه بالمدلك."],["Mettre un petit peu de biscuits écrasés au fond de 2 verrines.","ضع القليل من البسكويت المسحوق في قاع كأسين."],["Ajouter à la crème le mascarpone, 2 grosses cuillères de pâte à tartiner et le sucre, puis fouetter à vitesse rapide.","أضف إلى الكريمة المسكاربون وملعقتين كبيرتين من كريمة سبيكولوس والسكر، ثم اخفق بسرعة عالية."],["Avec une poche à douille, mettre une bonne couche de crème, puis un peu de pâte à tartiner chauffée quelques secondes au micro-ondes.","بواسطة كيس الحلواني، ضع طبقة جيدة من الكريمة، ثم القليل من كريمة سبيكولوس بعد تسخينها بضع ثوان في الميكروويف."],["Remettre une couche de biscuits, de crème, de pâte à tartiner, puis encore de biscuits.","أعد طبقة من البسكويت ثم الكريمة ثم كريمة سبيكولوس ثم البسكويت."],["Finir par la crème, un zigzag de pâte à tartiner fondue et quelques miettes de biscuits.","اختم بالكريمة وخطوط متعرجة من كريمة سبيكولوس الذائبة والقليل من فتات البسكويت."],["Laisser au moins 2 heures au réfrigérateur.","اتركه ساعتين على الأقل في الثلاجة."]],
+conseils:[["Choisir une crème entière, à 30 % de matière grasse au moins : une crème légère ne monte pas.","استعمل كريمة كاملة الدسم (30٪ على الأقل)، لأن الكريمة الخفيفة لا تتماسك."],["Arrêter de fouetter dès que la crème tient sur le fouet, sinon elle peut trancher.","أوقف الخفق بمجرد أن تتماسك الكريمة على المضرب، وإلا قد تنفصل."],["Compter environ 10 biscuits pour 2 verrines. C’est une estimation, à ajuster selon la taille des verres.","احسب حوالي 10 حبات بسكويت لكأسين. هذا تقدير، عدّله حسب حجم الكأس."]]},
 {id:"creme-patissiere",cat:"cremes",fr:"Crème pâtissière",ar:"كريمة الباتيسري",ing:`glass:milk:3|500 ml|lait|500 ملل|الحليب
 bag:van|Sucre vanillé||سكر فانيلا|
 heap:starch|50 g|fécule (Maïzena)|50 غ|النشا (المايزنا)

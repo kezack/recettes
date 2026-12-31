@@ -1,7 +1,7 @@
 // Hors ligne : le réseau d'abord, et la dernière version enregistrée si le réseau manque ou tarde.
 // Le préfixe « recettes- » évite de toucher au cache des autres sites de la même adresse (Catalogue).
-const CACHE = "recettes-aedb9e459a";
-const FICHIERS = ["./", "recettes.js", "dessins.js", "ajout.js", "manifest.webmanifest", "icons/apple-touch-icon.png", "icons/icon-192.png",
+const CACHE = "recettes-4212f5de14";
+const FICHIERS = ["./", "recettes.js", "dessins.js", "manifest.webmanifest", "icons/apple-touch-icon.png", "icons/icon-192.png",
   "fonts/fonts.css", "fonts/cairo-latin.woff2", "fonts/cairo-arabic.woff2", "fonts/baloo-latin.woff2", "fonts/baloo-arabic.woff2"];
 
 self.addEventListener("install", e => e.waitUntil(
